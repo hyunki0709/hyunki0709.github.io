@@ -1,0 +1,73 @@
+{
+  "id": "/",
+  "name": "네온 코어",
+  "short_name": "네온 코어",
+  "description": "장비를 세우고 강화하고 조합해서 코어로 몰려오는 로봇 군단을 막는 세로 화면 SF 타워 디펜스 게임이에요. 행성 4곳, 50웨이브와 무한 모드, 진영 3개가 있어요. 광고와 결제, 로그인이 없어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#070b18",
+  "background_color": "#070b18",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/narrow_1.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "10웨이브 보스전: 길목에 세운 장비가 로봇 군단을 막아요"
+    },
+    {
+      "src": "screenshots/narrow_2.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "시작 화면: 행성과 진영을 고르고 방어를 시작해요"
+    },
+    {
+      "src": "screenshots/wide_1.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "PC 창에서 하는 10웨이브 보스전"
+    },
+    {
+      "src": "screenshots/wide_2.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "장비를 눌러 강화하거나 다른 장비와 조합해요"
+    }
+  ]
+}
