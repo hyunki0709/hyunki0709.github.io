@@ -3,7 +3,7 @@
 // So this worker only touches an allowlist of game files. Every other request is left alone (no respondWith),
 // and Google Fonts are handled only for pages of the game itself.
 // Game files: network first (web updates show up without a new Store package); after 4 s or when offline, the cached copy.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PREFIX = 'neon-root-';
 const SHELL_CACHE = PREFIX + 'shell-' + VERSION;
 const FONT_CACHE = PREFIX + 'fonts-' + VERSION;
@@ -11,6 +11,7 @@ const TIMEOUT_MS = 4000;
 const SHELL = [
   '/',
   '/manifest.webmanifest',
+  '/privacy.html',
   '/icons/favicon-32.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -88,8 +89,10 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== self.location.origin || !isGameFile(url.pathname)) return;
   if (req.mode === 'navigate') {
-    if (GAME_PAGES.includes(url.pathname) && e.resultingClientId) gameClients.add(e.resultingClientId);
-    e.respondWith(networkFirst(e, SHELL_CACHE, '/'));
+    const isGamePage = GAME_PAGES.includes(url.pathname);
+    if (isGamePage && e.resultingClientId) gameClients.add(e.resultingClientId);
+    // only game pages fall back to the cached game; /privacy.html falls back to its own cached copy
+    e.respondWith(networkFirst(e, SHELL_CACHE, isGamePage ? '/' : undefined));
     return;
   }
   e.respondWith(networkFirst(e, SHELL_CACHE));
